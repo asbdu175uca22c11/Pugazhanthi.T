@@ -1,302 +1,198 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Pugazhanthi Portfolio</title>
-
-  <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      font-family: Arial, sans-serif;
-    }
-
-    body{
-      background:#0f172a;
-      color:white;
-      line-height:1.6;
-    }
-
-    header{
-      background:#111827;
-      padding:20px 50px;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      position:sticky;
-      top:0;
-    }
-
-    header h1{
-      color:#38bdf8;
-    }
-
-    nav a{
-      color:white;
-      text-decoration:none;
-      margin-left:20px;
-      transition:0.3s;
-    }
-
-    nav a:hover{
-      color:#38bdf8;
-    }
-
-    .hero{
-      height:90vh;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      flex-direction:column;
-      text-align:center;
-      padding:20px;
-    }
-
-    .hero h2{
-      font-size:50px;
-      margin-bottom:10px;
-    }
-
-    .hero span{
-      color:#38bdf8;
-    }
-
-    .hero p{
-      max-width:600px;
-      margin-top:10px;
-      font-size:18px;
-    }
-
-    .btn{
-      margin-top:20px;
-      padding:12px 25px;
-      background:#38bdf8;
-      color:white;
-      border:none;
-      border-radius:5px;
-      cursor:pointer;
-      font-size:16px;
-      transition:0.3s;
-    }
-
-    .btn:hover{
-      background:#0284c7;
-    }
-
-    section{
-      padding:60px 50px;
-    }
-
-    .title{
-      text-align:center;
-      margin-bottom:40px;
-      font-size:35px;
-      color:#38bdf8;
-    }
-
-    .about-container{
-      display:flex;
-      flex-wrap:wrap;
-      gap:30px;
-      align-items:center;
-      justify-content:center;
-    }
-
-    .about-text{
-      max-width:600px;
-      font-size:18px;
-    }
-
-    .skills{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-      gap:20px;
-    }
-
-    .skill-box{
-      background:#1e293b;
-      padding:20px;
-      border-radius:10px;
-      text-align:center;
-      transition:0.3s;
-    }
-
-    .skill-box:hover{
-      transform:translateY(-5px);
-      background:#334155;
-    }
-
-    .projects{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-      gap:20px;
-    }
-
-    .project-card{
-      background:#1e293b;
-      padding:20px;
-      border-radius:10px;
-      transition:0.3s;
-    }
-
-    .project-card:hover{
-      transform:scale(1.03);
-    }
-
-    .contact{
-      text-align:center;
-    }
-
-    .contact input,
-    .contact textarea{
-      width:100%;
-      max-width:500px;
-      margin:10px auto;
-      display:block;
-      padding:12px;
-      border:none;
-      border-radius:5px;
-    }
-
-    footer{
-      text-align:center;
-      padding:20px;
-      background:#111827;
-      margin-top:20px;
-    }
-
-    @media(max-width:768px){
-      .hero h2{
-        font-size:35px;
-      }
-
-      header{
-        flex-direction:column;
-      }
-
-      nav{
-        margin-top:10px;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pugazhanthi T - MCA student and aspiring software developer. Explore skills, projects and contact information.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Pugazhanthi T | Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-
-  <header>
-    <h1>Portfolio</h1>
-
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#home">P<span>.</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a class="nav-link active" href="#home">Home</a></li>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#skills">Skills</a></li>
+        <li><a class="nav-link" href="#projects">Projects</a></li>
+        <li><a class="nav-link nav-contact" href="#contact">Contact</a></li>
+      </ul>
     </nav>
   </header>
 
-  <!-- HOME -->
-  <section class="hero" id="home">
-    <h2>Hello, I'm <span>Pugazhanthi</span></h2>
-
-    <p>
-      MCA Student | Web Developer | Java Programmer | Python Programmer |
-      Passionate about creating modern websites and applications.
-    </p>
-
-    <button class="btn" onclick="showMessage()">
-      Hire Me
-    </button>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <h2 class="title">About Me</h2>
-
-    <div class="about-container">
-        <img src="myphoto.jpg" width="200"
-        style="border-radius: 10px;">
-        
-      <div class="about-text">
-        <p>
-          I am an MCA student with interest in web development,
-          Java programming, Python programming, cloud computing and modern technologies.
-          I enjoy building responsive and user-friendly applications.
-        </p>
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-glow glow-one"></div>
+      <div class="hero-glow glow-two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="status-dot"></span> WELCOME TO MY PORTFOLIO</p>
+          <h1>Hello, I'm<br><span class="gradient-text">Pugazhanthi T.</span></h1>
+          <h2 class="hero-role">MCA Student <span>·</span> Aspiring Software Developer</h2>
+          <p class="hero-description">I enjoy learning programming and building useful, user-friendly web applications. I am continuously developing my skills and exploring new technologies.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Explore My Work <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#contact">Contact Me</a>
+          </div>
+          <div class="hero-socials">
+            <a href="https://github.com/asbdu175uca22c11" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/pugazhanthi-t/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="profile-card">
+            <div class="profile-image-wrap">
+              <div class="profile-fallback" id="profile-fallback">PT</div>
+              <img class="profile-image" id="profile-image" src="assets/Profile.jpg" alt="Portrait of Pugazhanthi" onerror="this.style.display='none'">
+            </div>
+            <div class="profile-card-caption">
+              <span class="mini-label">ASPIRING DEVELOPER</span>
+              <strong>Pugazhanthi T.</strong>
+              <span class="caption-subtitle">Learning · Building · Growing</span>
+            </div>
+            <span class="floating-chip chip-code"> &lt;/&gt; </span>
+            <span class="floating-chip chip-star">✦</span>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+      <a class="scroll-cue" href="#about"><span></span> Scroll to explore</a>
+    </section>
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <h2 class="title">My Skills</h2>
-
-    <div class="skills">
-      <div class="skill-box">HTML</div>
-      <div class="skill-box">CSS</div>
-      <div class="skill-box">JavaScript</div>
-      <div class="skill-box">Java</div>
-      <div class="skill-box">Python</div>
-      <div class="skill-box">MySQL</div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <h2 class="title">Projects</h2>
-
-    <div class="projects">
-
-      <div class="project-card">
-        <h3>Secure Data Sharing</h3>
-        <p>
-          Secure cloud data sharing using ECC Method.
-        </p>
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">GET TO KNOW ME</p>
+          <h2>About <span class="gradient-text">Me</span></h2>
+          <p>A little introduction about my education, interests and goals.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-panel reveal">
+            <span class="panel-icon">✦</span>
+            <h3>My Journey</h3>
+            <p>I am currently pursuing my Master of Computer Applications (MCA). I am interested in software development and enjoy turning ideas into practical applications.</p>
+            <p>I am building my knowledge through academic work, personal projects and continuous practice. My goal is to grow as a software developer and contribute to meaningful projects.</p>
+            <a class="text-link" href="#contact">Let's connect <span>→</span></a>
+          </div>
+          <div class="about-facts reveal">
+            <div class="fact-card"><span class="fact-number">01</span><div><strong>Education</strong><p>Master of Computer Applications (MCA) – Pursuing</p></div></div>
+            <div class="fact-card"><span class="fact-number">02</span><div><strong>Career Goal</strong><p>Aspiring Software Developer</p></div></div>
+            <div class="fact-card"><span class="fact-number">03</span><div><strong>Interests</strong><p>Web development, Python and application development</p></div></div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="project-card">
-        <h3>Student Management System</h3>
-        <p>
-          Web application to manage student records.
-        </p>
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">WHAT I WORK WITH</p>
+          <h2>Technical <span class="gradient-text">Skills</span></h2>
+          <p>Technologies I have worked with or am currently learning.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card reveal"><span class="skill-symbol">🌐</span><h3>HTML</h3><p>Web page structure</p></article>
+          <article class="skill-card reveal"><span class="skill-symbol">🎨</span><h3>CSS</h3><p>Styling and responsive layouts</p></article>
+          <article class="skill-card reveal"><span class="skill-symbol">⚡</span><h3>JavaScript</h3><p>Interactive web experiences</p></article>
+          <article class="skill-card reveal"><span class="skill-symbol">🐍</span><h3>Python</h3><p>Programming fundamentals</p></article>
+          <article class="skill-card reveal"><span class="skill-symbol">☕</span><h3>Java</h3><p>Programming fundamentals</p></article>
+          <article class="skill-card reveal"><span class="skill-symbol">🗄️</span><h3>SQL</h3><p>Database fundamentals</p></article>
+          <article class="skill-card reveal"><span class="skill-symbol">🟢</span><h3>Node.js</h3><p>Backend development – learning</p></article>
+          <article class="skill-card reveal"><span class="skill-symbol">🔧</span><h3>Git & GitHub</h3><p>Version control and repositories</p></article>
+        </div>
       </div>
+    </section>
 
-      <div class="project-card">
-        <h3>Portfolio Website</h3>
-        <p>
-          Responsive personal portfolio website using HTML, CSS and JavaScript.
-        </p>
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">WHAT I'VE BEEN BUILDING</p>
+          <h2>Featured <span class="gradient-text">Project</span></h2>
+          <p>A project from my MCA work.</p>
+        </div>
+        <article class="project-card reveal">
+          <div class="project-art">
+            <div class="dashboard-preview">
+              <div class="preview-top"><span></span><span></span><span></span><b>SALES ANALYTICS</b></div>
+              <div class="preview-metrics"><i></i><i></i><i></i></div>
+              <div class="chart-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="preview-line"></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <span class="project-type">MCA PROJECT</span>
+            <h3>Intelligent Sales Forecasting and Business Analytics System</h3>
+            <p>An AI-based web application concept designed to analyse historical sales data, forecast future sales and present business insights through dashboards.</p>
+            <div class="tag-list"><span>Python</span><span>Flask</span><span>Machine Learning</span><span>SQLite</span></div>
+            <a class="text-link" href="https://github.com/asbdu175uca22c11" target="_blank" rel="noopener noreferrer">View my GitHub <span>↗</span></a>
+          </div>
+        </article>
+        <p class="project-note">Add links to your project repositories when you have uploaded those projects to GitHub.</p>
       </div>
+    </section>
 
+    <section class="section resume-section">
+      <div class="container resume-banner reveal">
+        <div><p class="eyebrow">WANT TO KNOW MORE?</p><h2>Let's take the next step <span class="gradient-text">together.</span></h2><p>My resume will provide more details about my education and skills.</p></div>
+        <a class="button button-primary" href="assets/Pugazhanthi T resume.pdf" download>Download Resume <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="resume-note container">Add your PDF resume to the assets folder and name it <code>Pugazhanthi_Resume.pdf</code> to activate the download.</p>
+    </section>
+
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">GET IN TOUCH</p>
+          <h2>Contact <span class="gradient-text">Me</span></h2>
+          <p>Have an opportunity, question or project idea? Send me a message.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-copy reveal">
+            <h3>Let's talk about your ideas.</h3>
+            <p>I am happy to connect about internships, learning opportunities and software development projects.</p>
+            <div class="contact-detail">
+              <span>✉️</span>
+              <div>
+                <small>EMAIL</small>
+                <a href="mailto:pugalbarani57@gmail.com">pugalbarani57@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-detail"><span>⌁</span><div><small>GITHUB</small><a href="https://github.com/asbdu175uca22c11" target="_blank" rel="noopener noreferrer">github.com/asbdu175uca22c11</a></div></div>
+            <div class="contact-detail"><span>in</span><div><small>LINKEDIN</small><a href="https://www.linkedin.com/in/pugazhanthi-t/" target="_blank" rel="noopener noreferrer">Pugazhanthi T</a></div></div>
+          </div>
+          <form class="contact-form reveal" id="contact-form">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" placeholder="Enter your name" required>
+            <label for="email">Your email</label>
+            <input id="email" name="email" type="email" placeholder="Enter your email address" required>
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+            <button class="button button-primary form-submit" type="submit">Prepare Email <span aria-hidden="true">↗</span></button>
+            <p class="form-help">This opens your email app with your message prepared. It does not send anything automatically.</p>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#home">P<span>.</span></a>
+      <p>Designed and built by <strong>Pugazhanthi T.</strong></p>
+      <p class="copyright">© <span id="year"></span> Pugazhanthi T. All rights reserved.</p>
     </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <h2 class="title">Contact Me</h2>
-
-    <div class="contact">
-      <input type="text" placeholder="Your Name">
-
-      <input type="email" placeholder="Your Email">
-
-      <textarea rows="5" placeholder="Your Message"></textarea>
-
-      <button class="btn">Send Message</button>
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2026 Pugazhanthi | All Rights Reserved</p>
   </footer>
-
-  <script>
-    function showMessage(){
-      alert("Thanks for visiting my portfolio!");
-    }
-  </script>
-
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
 </body>
 </html>
